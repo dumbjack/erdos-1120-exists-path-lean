@@ -1,54 +1,89 @@
-version: "v0.4"
-
+version: v0.4
 project:
-  name: "Erdős Problem #1120 (Clunie–Netanyahu Path Existence) in Lean 4"
-  description: >-
-    Unconditional Lean 4.36.0 formalization of the Clunie–Netanyahu theorem for
-    Erdős Problem #1120 (Erdos1120.erdos_1120.variants.exists_path): for every
-    monic complex polynomial f whose roots lie in the closed unit disk, the
-    lemniscate sublevel set {z : |f(z)| ≤ 1} contains a continuous path joining
-    0 to the unit circle. Proved via the reflected polynomial majorant
-    g(z) = ∏ (1 - conj(a_j) z) and the maximum modulus principle for 1/g on a
-    connected component of {|z| < 1, |g(z)| < 1}. Matches
-    FormalConjectures/ErdosProblems/1120.lean in google-deepmind/formal-conjectures.
-  authors: ["洪浩淼 (Hong Haomiao)"]
-  license: "Apache-2.0"
-  responsible_maintainers: ["洪浩淼 (Hong Haomiao)"]
-
+  name: 'Erdős Problem #1120 (Clunie–Netanyahu Path Existence) in Lean 4'
+  description: 'Unconditional Lean 4.36.0 formalization of the Clunie–Netanyahu theorem for Erdős Problem
+    #1120 (Erdos1120.erdos_1120.variants.exists_path): for every monic complex polynomial f whose roots
+    lie in the closed unit disk, the lemniscate sublevel set {z : |f(z)| ≤ 1} contains a continuous path
+    joining 0 to the unit circle. Proved via the reflected polynomial majorant g(z) = ∏ (1 - conj(a_j)
+    z) and the maximum modulus principle for 1/g on a connected component of {|z| < 1, |g(z)| < 1}. Matches
+    FormalConjectures/ErdosProblems/1120.lean in google-deepmind/formal-conjectures.'
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
 classification:
-  arxiv: ["math.CV"]
-  msc2020: ["30C10", "30C80"]
-
+  arxiv:
+  - math.CV
+  msc2020:
+  - 30C10
+  - 30C80
 sources:
-  - title: "Research problems in function theory: new problems"
-    authors:
-      - "W. K. Hayman"
-    location: "https://www.erdosproblems.com/1120"
-    type: "paper"
-    relationship: formalizes
-    author_endorsement: not-contacted
-    note: "Proceedings of the Symposium on Complex Analysis (Canterbury, 1973), London Math. Soc. Lecture Note Ser. 12 (1974), pp. 155–180, Problem 4.22, reporting Clunie and Netanyahu's proof of path existence."
-  - title: "google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/1120.lean)"
-    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1120.lean"
-    type: "repository"
-    relationship: adapts
-    note: "Reference Formal Conjectures statement; Challenge.lean mirrors Erdos1120.erdos_1120.variants.exists_path verbatim."
-
+- title: 'Erdős Problem #1120'
+  location: https://www.erdosproblems.com/1120
+  type: web discussion
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: The problem record reports the existence result of J. Clunie and E. Netanyahu via Hayman (1974).
+    The Lean proof uses a reflected polynomial and the maximum modulus principle. It gives no bound on
+    shortest path length.
+- title: 'Research problems in function theory: new problems'
+  type: paper
+  authors:
+  - W. K. Hayman
+  location: London Mathematical Society Lecture Note Series 12 (1974), 155–180
+  relationship: background
+  note: Report of the result communicated by Clunie and Netanyahu.
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/1120.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/ErdosProblems/1120.lean
+  type: other
+  relationship: adapts
+  note: Source of the target statement and terminology. The solution is maintained separately.
 related_formalizations:
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1120.lean"
-    relationship: adapts
-    note: "Source of the Lean statement. The proof is external to Formal Conjectures."
-
+- id: https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/ErdosProblems/1120.lean
+  relationship: adapts
+  note: Source of the Lean statement and notation for Erdos1120.erdos_1120.variants.exists_path.
 status:
+  scope: 'Unconditional Lean 4.36.0 formalization of the Clunie–Netanyahu theorem for Erdős Problem #1120
+    (Erdos1120.erdos_1120.variants.exists_path): for every monic complex polynomial f whose roots lie
+    in the closed unit disk, the lemniscate sublevel set {z : |f(z)| ≤ 1} contains a continuous path joining
+    0 to the unit circle. Proved via the reflected polynomial majorant g(z) = ∏ (1 - conj(a_j) z) and
+    the maximum modulus principle for 1/g on a connected component of {|z| < 1, |g(z)| < 1}. Matches FormalConjectures/ErdosProblems/1120.lean
+    in google-deepmind/formal-conjectures.'
   sorry_count: 0
-  axioms_verified: true
-  permitted_axioms: ["propext", "Classical.choice", "Quot.sound"]
-
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
 build:
-  lean_toolchain: "leanprover/lean4:v4.36.0"
-  mathlib_rev: "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
-  command: "lake build"
-
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build
 automation:
-  assisted: true
-  tools: ["Gemini"]
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development and debugging
+    tool_setup: Lean 4.36.0 with Mathlib, Lake and automated axiom checks.
+  notes: Hong Haomiao (洪浩淼, @dumbjack) directed the project and maintains this repository. Gemini Neon
+    generated and debugged the Lean proofs. Codex reviewed the submission metadata and ran automated checks.
+    No independent human review of the proof is claimed.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  notes: 'Recompiled Challenge and Solution with Lean 4.36.0. Compared fully printed target types and
+    checked each Solution theorem with #print axioms. The intentional placeholders in Challenge are outside
+    the solution audit.'
+alignment:
+  namespace: Erdos1120
+  statements:
+  - source: FormalConjectures/ErdosProblems/1120.lean
+    lean: Erdos1120.erdos_1120.variants.exists_path
+    module: Solution
+    status: complete
+fidelity:
+  divergences: The target statements match the named Formal Conjectures declarations. Supporting definitions
+    are local to the Lean project.
