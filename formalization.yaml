@@ -1,0 +1,54 @@
+version: "v0.4"
+
+project:
+  name: "Erdős Problem #1120 (Clunie–Netanyahu Path Existence) in Lean 4"
+  description: >-
+    Unconditional Lean 4.36.0 formalization of the Clunie–Netanyahu theorem for
+    Erdős Problem #1120 (Erdos1120.erdos_1120.variants.exists_path): for every
+    monic complex polynomial f whose roots lie in the closed unit disk, the
+    lemniscate sublevel set {z : |f(z)| ≤ 1} contains a continuous path joining
+    0 to the unit circle. Proved via the reflected polynomial majorant
+    g(z) = ∏ (1 - conj(a_j) z) and the maximum modulus principle for 1/g on a
+    connected component of {|z| < 1, |g(z)| < 1}. Matches
+    FormalConjectures/ErdosProblems/1120.lean in google-deepmind/formal-conjectures.
+  authors: ["洪浩淼 (Hong Haomiao)"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["洪浩淼 (Hong Haomiao)"]
+
+classification:
+  arxiv: ["math.CV"]
+  msc2020: ["30C10", "30C80"]
+
+sources:
+  - title: "Research problems in function theory: new problems"
+    authors:
+      - "W. K. Hayman"
+    location: "https://www.erdosproblems.com/1120"
+    type: "paper"
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: "Proceedings of the Symposium on Complex Analysis (Canterbury, 1973), London Math. Soc. Lecture Note Ser. 12 (1974), pp. 155–180, Problem 4.22, reporting Clunie and Netanyahu's proof of path existence."
+  - title: "google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/1120.lean)"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1120.lean"
+    type: "repository"
+    relationship: adapts
+    note: "Reference Formal Conjectures statement; Challenge.lean mirrors Erdos1120.erdos_1120.variants.exists_path verbatim."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1120.lean"
+    relationship: adapts
+    note: "Source of the Lean statement. The proof is external to Formal Conjectures."
+
+status:
+  sorry_count: 0
+  axioms_verified: true
+  permitted_axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+build:
+  lean_toolchain: "leanprover/lean4:v4.36.0"
+  mathlib_rev: "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  command: "lake build"
+
+automation:
+  assisted: true
+  tools: ["Gemini"]
